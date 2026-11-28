@@ -1,0 +1,89 @@
+﻿@model EComm_Prac1Proj.Models.ShoppingCart
+
+<form method="post">
+    <input type="hidden" asp-for="ProductId" />
+    <div class="container backgroundWhite">
+        <div class="card">
+            <div class="card-header bg-light ms-0 row container">
+                <div class="col-12 col-md-6">
+                    <h1 class="text-primary">@Model.Product.Title</h1>
+                </div>
+                <div class="col-12 col-md-6 text-md-end pt-4">
+                    <span class="badge bg-success pt-2 text-white" style="height:30px;">@Model.Product.CoverType.Name</span>
+                    <span class="badge bg-warning pt-2 text-dark" style="height:30px;">@Model.Product.Category.Name</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="container rounded p-2">
+                    <div class="row">
+                        <div class="col-12 col-lg-8">
+                            <div class="row ps-2">
+                                <h5 class="text-muted">ISBN : @Model.Product.ISBN</h5>
+                            </div>
+                            <div class="row ps-2">
+                                <h5 class="text-muted pb-2">
+                                    List Price: <span class="text-decoration-line-through">$@Model.Product.ListPrice.ToString("0.00")</span>
+                                </h5>
+                            </div>
+                            <div class="row text-center ps-2">
+                                <div class="p-1 col-3 bg-secondary text-white border-bottom">
+                                    <div>Quantity</div>
+                                </div>
+                                <div class="p-1 col-3 bg-secondary text-white border-bottom">
+                                    <div>1-49</div>
+                                </div>
+                                <div class="p-1 col-3 bg-secondary text-white border-bottom">
+                                    <div>50-99</div>
+                                </div>
+                                <div class="p-1 col-3 bg-secondary text-white border-bottom">
+                                    <div>100+</div>
+                                </div>
+                            </div>
+                            <div class="row text-center ps-2" style="color:maroon; font-weight:bold">
+                                <div class="p-1 col-3 bg-light">
+                                    <div>Price</div>
+                                </div>
+                                <div class="p-1 col-3 bg-light">
+                                    <div>$@Model.Product.Price.ToString("0.00")</div>
+                                </div>
+                                <div class="p-1 col-3 bg-light">
+                                    <div>$@Model.Product.Price50.ToString("0.00")</div>
+                                </div>
+                                <div class="p-1 col-3 bg-light">
+                                    <div>$@Model.Product.Price100.ToString("0.00")</div>
+                                </div>
+                            </div>
+                            <div class="row ps-2 mt-3">
+                                <p class="text-secondary">Product Description-->@Html.Raw(Model.Product.Description)</p>
+                            </div>
+                            <div class="row ps-2 align-items-center">
+                                <div class="col-3 col-md-2 text-primary"><h4>Count</h4></div>
+                                <div class="col-9 col-md-10">
+                                    <input asp-for="Count" type="number" min="1" class="form-control" />
+                                    <span asp-validation-for="Count" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-3 offset-lg-1 text-center mt-3 mt-lg-0">
+                            <img src="@Model.Product.ImageUrl" class="rounded img-fluid" alt="@Model.Product.Title" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="row">
+                    <div class="col-12 col-md-6 pb-1">
+                        <a class="btn btn-success btn-lg w-100" asp-action="Index" style="height:50px;">Back to List</a>
+                    </div>
+                    <div class="col-12 col-md-6 pb-1">
+                        <button type="submit" value="Add to Cart" class="btn btn-primary btn-lg w-100" style="height:50px;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

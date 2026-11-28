@@ -1,0 +1,38 @@
+﻿<div class="card shadow-sm border-0 my-4">
+
+    <!-- Header Toolbar -->
+    <div class="card-header bg-white py-3">
+        <div class="row align-items-center">
+            <div class="col-6">
+                <h3 class="text-primary mb-0 fw-bold">User List</h3>
+            </div>
+            <div class="col-6 text-end">
+                <a asp-area="Identity"  asp-page="/Account/Register" class="btn btn-primary px-3">
+                    <i class="fas fa-plus me-1"></i> Add New User
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table id="tbldata" class="table table-bordered table-striped table-hover align-middle w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th class="py-3">Name</th>
+                        <th class="py-3">Email</th>
+                        <th class="py-3">Phone Number</th>
+                        <th class="py-3">Company</th>
+                        <th class="py-3">Role</th>
+                        <th></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+@section Scripts
+{
+    <script src="~/js/user.js"></script>
+
+}

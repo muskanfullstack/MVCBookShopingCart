@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EComm_Prac1Proj.DataAccess/EComm_Prac1Proj.DataAccess.csproj" Id="7d69cd4a-dff3-42bf-bb53-7b000c2bae99" />
+  <Project Path="EComm_Prac1Proj.Models/EComm_Prac1Proj.Models.csproj" Id="bd4a1b33-1586-4881-9d9c-5f748cc79e4e" />
+  <Project Path="EComm_Prac1Proj.Utilities/EComm_Prac1Proj.Utilities.csproj" Id="200048f5-8e44-4230-a381-0580ff197340" />
+  <Project Path="EComm_Prac1Proj/EComm_Prac1Proj.csproj" />
+</Solution>
